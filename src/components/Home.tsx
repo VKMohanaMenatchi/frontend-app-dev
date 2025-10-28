@@ -18,7 +18,7 @@ const Home: React.FC = () => {
           blogAPI.getPublishedPosts(0, 6),
           blogAPI.getTrendingPosts()
         ]);
-
+        console.log(recentResponse)
         setRecentPosts(recentResponse.data.content || []);
         setTrendingPosts(trendingResponse.data || []);
         setFeaturedPosts(recentResponse.data.content?.slice(0, 3) || []);
@@ -93,7 +93,7 @@ const Home: React.FC = () => {
                     </Card.Text>
                     <Card.Text>
                       <small className="text-muted">
-                        By {post.author.username} • {new Date(post.createdDate).toLocaleDateString()}
+                        By {post.author?.username} • {new Date(post.createdDate).toLocaleDateString()}
                       </small>
                     </Card.Text>
                     <Link to={`/post/${post.id}`}>

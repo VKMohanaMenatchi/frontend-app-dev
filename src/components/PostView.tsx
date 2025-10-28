@@ -80,7 +80,7 @@ const PostView: React.FC = () => {
               
               <div className="mb-3">
                 <small className="text-muted">
-                  By <strong>{post.author.username}</strong> • {' '}
+                  By <strong>{post.author?.username}</strong> • {' '}
                   {new Date(post.createdDate).toLocaleDateString()} • {' '}
                   {post.viewCount} views
                 </small>
@@ -106,7 +106,7 @@ const PostView: React.FC = () => {
                 {post.content}
               </Card.Text>
 
-              {isAuthenticated && user?.id === post.author.id && (
+              {isAuthenticated && user?.id === post.author?.id && (
                 <div className="mt-4">
                   <Link to={`/edit-post/${post.id}`}>
                     <Button variant="outline-primary" className="me-2">

@@ -16,10 +16,12 @@ const Dashboard: React.FC = () => {
       if (user?.role === 'BLOGGER' || user?.role === 'PREMIUM_BLOGGER' || user?.role === 'ADMIN') {
         try {
           const response = await blogAPI.getMyPosts();
+          console.log(response.data)
           setPosts(response.data.content || []);
         } catch (err) {
           setError('Failed to load posts');
         }
+      }else{
       }
       setLoading(false);
     };
@@ -199,7 +201,7 @@ const Dashboard: React.FC = () => {
                   <li>Search for posts by keywords</li>
                   <li>Discover trending content</li>
                 </ul>
-                <Link to="/">
+                <Link to="/reader">
                   <Button variant="primary">Start Reading</Button>
                 </Link>
               </Card.Body>

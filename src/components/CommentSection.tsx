@@ -97,7 +97,6 @@ const CommentSection: React.FC<CommentSectionProps> = ({
             Please <a href="/login">login</a> to post comments.
           </Alert>
         )}
-
         {/* Comments List */}
         {comments.length === 0 ? (
           <p className="text-muted">No comments yet. Be the first to comment!</p>
@@ -111,10 +110,10 @@ const CommentSection: React.FC<CommentSectionProps> = ({
                       className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
                       style={{ width: '40px', height: '40px', fontSize: '14px' }}
                     >
-                      {comment.author.username.charAt(0).toUpperCase()}
+                      {comment.author?.username?.charAt(0)?.toUpperCase() || 'U'}
                     </div>
                     <div>
-                      <h6 className="mb-0">{comment.author.username}</h6>
+                      <h6 className="mb-0">{comment.author?.username || 'Unknown'}</h6>
                       <small className="text-muted">
                         {new Date(comment.createdDate).toLocaleDateString()}
                       </small>
@@ -141,7 +140,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({
                   </Button>
 
                   {isAuthenticated && (
-                    user?.id === comment.author.id || 
+                    user?.id === comment.author?.id || 
                     user?.role === 'ADMIN' || 
                     user?.role === 'MODERATOR'
                   ) && (

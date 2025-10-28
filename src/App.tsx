@@ -7,6 +7,7 @@ import Home from './components/Home';
 import Login from './components/Login';
 import Register from './components/Register';
 import Dashboard from './components/Dashboard';
+import ReaderDashboard from './components/ReaderDashboard';
 import PostEditor from './components/PostEditor';
 import PostView from './components/PostView';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -32,6 +33,15 @@ const App: React.FC = () => {
                 element={
                   <ProtectedRoute>
                     <Dashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              
+              <Route 
+                path="/reader" 
+                element={
+                  <ProtectedRoute requiredRoles={['READER']}>
+                    <ReaderDashboard />
                   </ProtectedRoute>
                 } 
               />
