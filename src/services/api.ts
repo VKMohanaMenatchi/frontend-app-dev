@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { LoginRequest, RegisterRequest, JwtResponse, BlogPost, Category, Comment } from '../types';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL = 'https://backend-app-dev-mmef.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -93,5 +93,6 @@ export const commentAPI = {
   likeComment: (id: number) => 
     api.post<Comment>(`/comments/${id}/like`),
 };
+
 
 export default api;
